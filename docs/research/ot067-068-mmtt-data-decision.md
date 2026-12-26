@@ -301,7 +301,9 @@ people with type 2 diabetes. That design motivates a known-input test.
 Its accuracy estimates cannot set a tolerance for paired 120-minute T1D
 measurements.
 
-**First method study.** Use independently generated synthetic pairs with
+**First method study.** The [OT-068A protocol](ot068a-mmtt-method-protocol.md)
+specifies the proposed comparator, known inputs and decision rules.
+Use independently generated synthetic pairs with
 known secretion totals, equal totals with different peak timing, small
 increases and decreases, and a no-change control. Follow the
 [connected synthetic study](connected-synthetic-study.md) for existing
