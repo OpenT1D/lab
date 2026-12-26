@@ -22,6 +22,12 @@ release-specific evidence. The audit used public documentation and metadata.
 [DataCite release metadata](https://api.datacite.org/dois/10.58020/1bv7-0y43),
 [TN05 data dictionary](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Data%20Dictionary.pdf)
 
+Distinguish three inventories. The [October 2012 integrity report, §3](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20DSIC/DSIC_TrialNet-05%20Rituximab_final.pdf#page=5)
+mentions 27 submitted datasets. The [December 2012 archive roadmap, pp. 1–3](https://repository.niddk.nih.gov/public/study_document/TN05_V2/tn05_roadmap.pdf)
+already lists 31 SAS files, with no supplied SAS file for RIT06 randomization.
+The catalogue lists 31 tables for v2, updated 24 February 2021. These counts
+alone establish neither identical contents nor which files changed.
+
 | Research Labs columns in catalogue order | Documented role | Proposed use |
 | --- | --- | --- |
 | `event_title`, `MaskID` | Specimen collection form label and masked participant identifier | Retain both. Confirm the exact MMTT form labels and the scope of the masked participant key. |
@@ -52,26 +58,76 @@ unverified.
 | --- | --- | --- |
 | Participant and assigned arm | Participant Registration and Participant Treatment Table expose `MaskID`. Treatment Table includes `TreatmentName`, `RegistrationGroup`, `Randomization_Date`, `Treatment_Start_Date` and `SequenceNumber`. The DSIC uses `TreatmentName` on rows with a randomization date and presents placebo and rituximab groups. | Confirm one masked person across the required tables and a documented rule that identifies one randomized assignment per person. Retain repeat treatment rows and exclusions until resolved. Confirm the assigned arm independently of received treatments. |
 | Analytic baseline | Screening Form RIT01 exposes `MaskID`, `Visit`, `Date_of_Visit`, `Date_At_MMTT`, `Age` and `sex`. The form has a field for the four-hour collection date. The public RIT06 form records age and randomization date at week 0. Its CSV export was not identified. | Link the qualifying pretreatment test to its screening record and assignment. Establish age at the selected baseline, especially near the adult cutoff. Treat clinic, test and randomization dates as separate fields. |
-| Month 12 and missing visits | RIT12 labels a Month 12 visit and exposes `MaskID`, `Visit`, `Date_of_Visit`, `_4HourMMTT` and `Date_At_4HrMMTT`. The RIT16 dictionary labels `VistMissed` as the missed visit and `ReasonForMissedVisit` as the reason. | Confirm the completed and missed visit code mappings and one qualifying four-hour test per intended visit. Use the dedicated missed-visit field after decoding it. Reconcile reschedules, conflicting dates and absent visits. |
+| Month 12 and missing visits | RIT12 exposes `MaskID`, `Visit`, `Date_of_Visit`, `_4HourMMTT` and `Date_At_4HrMMTT`. The RIT16 dictionary gives `VistMissed` and `MissedVisitInfant` the same missed-visit label and lists `ReasonForMissedVisit`. | Verify which field and codes apply to TN05. Both paper forms use code 18 for Month 12. Confirm its relation to the lab visit label `52 weeks` and identify one qualifying test per visit. |
 | Challenge and specimen | The manual specifies four-hour form `RIT99M4` and a separate `MMT4` barcode block per test. The block's labels associate the transmittal form and its timed specimen tubes. Research Labs exposes `event_title`, `SPEC_NAME`, `TEST_NAME`, `SampleMaskID`, `MaskID`, `Visit` and `Date_of_Draw`. | Verify how the form event and barcode block were carried through masking. Establish a unique test instance and a traceable link from each analyte result to its specimen and timed draw. A participant/date or label alone cannot separate repeated tests. Distinct glucose and C-peptide tubes may have distinct masked specimen identifiers. |
 | Eligibility and visit context | RIT02 lists `Date_At_T1DDiag`. RIT03 and RIT12 document body size (`WeightInKgs`/`HeightInCm` and `WeightKG`/`HeightCM`). RIT09/RIT10 cover insulin or medications and RIT21 covers deviations. The lab workbook labels `CREA` as creatinine in the chemistry panel. | Link dated renal measures and units, body size and relevant medication, fasting, meal dose/completion and deviation records to each test. Validate timing relative to the challenge before use. |
 
-The DSIC's historical treatment-table filter and joins are evidence of how its
-authors explored the release. For example, its screening join on `MaskID`
-allows many-to-many records. The future mapping must check cardinality at each
-link and retain orphaned, repeated and conflicting records for review.
-The DSIC supplies no count of eligible complete adult placebo pairs.
-[TN05 dictionary, especially pp. 40–41, 44, 66–69 and 74](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Data%20Dictionary.pdf),
+The historical DSIC script annotates the treatment filter for a nonmissing
+randomization date with 115 records (40 placebo). After many-to-many joins
+on `MaskID` and duplicate removal it notes 87. Table 1 reports 87 randomized
+participants (30 placebo). These annotations illustrate why a filter alone
+cannot identify the randomized roster. Check cardinality at each link and
+retain orphaned, repeated and conflicting records for review. The DSIC
+supplies no count of eligible complete adult placebo pairs.
+[TN05 dictionary, especially pp. 31, 34, 37–41, 44, 66–70 and 74](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Data%20Dictionary.pdf),
 [RIT01 screening form](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT01%20-%20Screening031506.pdf),
 [RIT06 randomization form](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT06%20-%20Rand031506.pdf),
 [RIT12 follow-up form](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT12%20-%20FollowUp090506NEW.pdf),
-[DSIC, Appendix 1](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20DSIC/DSIC_TrialNet-05%20Rituximab_final.pdf)
+[DSIC, pp. 7 and 13](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20DSIC/DSIC_TrialNet-05%20Rituximab_final.pdf#page=13)
 
-After aligning `MaskID` and the visit labels, compare Research Labs
-`Date_of_Draw` with RIT01 `Date_At_MMTT` for screening and RIT12
-`Date_At_4HrMMTT` for month 12. Date agreement corroborates the proposed
-link. Multiple matches or conflicting dates require adjudication against
-the test and specimen identifiers.
+### Resolving the two collection dates
+
+The 26 December 2026 recheck found a conditional date on each blank form.
+After aligning `MaskID` and visit, compare Research Labs `Date_of_Draw`
+with the collection date supported by the form. First confirm how the
+export represents checkboxes, conditional blanks and unknown values.
+
+| Form | Collection date to check |
+| --- | --- |
+| [RIT01, pp. 1–2](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT01%20-%20Screening031506.pdf) | If `_4HourMMTTCollectedOnVisitDate` is affirmative, reconcile `Date_of_Visit` and the screening completion date `Date_At_ScrnVisitComp` with the draw date. A negative response directs staff to supply `Date_At_MMTT`. It can indicate a test on another day. |
+| [RIT12, metabolic testing](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT12%20-%20FollowUp090506NEW.pdf) | Check `_4HourMMTT` for collection. Staff enter `Date_At_4HrMMTT` only for a different date. For a confirmed collection with a documented same-day blank, check `Date_of_Visit`. |
+
+A blank alone establishes neither collection nor absence. RIT12 distinguishes
+pending (`?`) from permanently unavailable (`*`) information on paper.
+Verify their export handling separately from lab censoring. Retain conflicting
+dates and multiple matches for adjudication against test and specimen keys.
+
+Use the following checks before accepting a candidate link.
+
+- **Screening.** Reconcile RIT01 `Date_At_Diagnosis` with RIT02
+  `Date_At_T1DDiag`. The [30 August 2009 protocol, §§3.2.1 and 5.6](https://repository.niddk.nih.gov/media/studies/tn05-anticd20/tn05_protocol.pdf)
+  places the MMTT at least 21 days after diagnosis and within 37 days of
+  randomization. Check initial treatment separately against 100 days from
+  diagnosis and 37 days from the test. The [draft manual, §§7.2.5–7.3](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf#page=52)
+  schedules the MMTT within seven days after screening, allowing a same-day
+  arrangement for travel constraints. Randomized participants received an
+  additional identifier. Verify how screening and randomization identifiers
+  map to `MaskID` across visits. Flag deviations for review against the
+  applicable protocol version. The trial's Table 1 reports up to 109 days
+  from diagnosis to first infusion in the placebo group.
+  [RIT05, item B6](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT05%20-%20Eligibility050107.pdf)
+  (`PatientStimulatedCPeptidelevel`)
+  can corroborate eligibility (stimulated peak ≥0.2 pmol/mL in the
+  [trial article](https://pmc.ncbi.nlm.nih.gov/articles/PMC6410357/)).
+  It supplies neither the timed concentrations nor a quantification limit.
+- **Week 52.** The [draft manual, §12.3, pp. 12-4–12-5](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf#page=92)
+  gives visit windows of ±2 days with the phiX174 course and ±14 days
+  otherwise. RIT01 `ParticipantAgreedToReceivePhiX` records consent.
+  The [March 2006 RIT16 form](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Forms/RIT16%20-%20MissedVisit031506.pdf)
+  instead mentions five days around the target after month three. Resolve
+  the applicable version, participation (including RIT19), assigned schedule
+  and whether the window applies to a separately dated collection before
+  classifying a deviation.
+- **Late or missing.** RIT16 covers visits never rescheduled and excludes
+  inactive participants. Its absence cannot establish completion.
+  [Manual §12.4](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf#page=94)
+  allows a late visit before the next scheduled visit. A delayed month 9
+  visit could be close to month 12. Never assign by nearest date alone.
+- **Quality control.** Protocol §3.7 allows duplicate collections in a subset
+  aged ≥18 and weighing ≥50 kg. The [manual's split duplicate program](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf#page=206)
+  describes separate participant-like QC identifiers. Check whether such
+  records were excluded or flagged before masking. The public documents
+  do not establish that any timed TN05 result is a QC duplicate.
 
 Retain each source result with its source row reference, participant, ordered
 visit, challenge instance, specimen/result identity, analyte, nominal slot,
@@ -100,13 +156,22 @@ staff to record each draw's actual start time on the transmittal form. Form
 comments were intended to capture missed draws and procedural deviations.
 The catalogue has no standalone RIT99M4 document or named RIT99M4 dataset.
 The Research Labs, RIT01 and RIT12 schemas expose dates for
-collections or visits. The public metadata reviewed supplies no field or
+collections or visits. Exclude RIT08 `_15MinTime` and `_2HoursTime` from
+the meal timeline. They record vital signs during infusion monitoring.
+The public metadata reviewed supplies no field or
 crosswalk for actual draw times, a recorded meal-start anchor or a documented
 elapsed-time value in the CSV. A form requirement is evidence of intended
 collection. Filled form values, field precision and release coverage remain
 unknown.
 [Manual of Operations, Appendix G, printed pp. 19–23](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf#page=227),
 [production catalogue](https://repository.niddk.nih.gov/study/76)
+
+The [manual, Appendix G, pp. 17–20](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf#page=224)
+specifies a 10–16 hour fast and Boost at 6 mL/kg (maximum 360 mL), consumed
+within five minutes. Check delivered dose and completion at both visits.
+Even an exact clock for the pre-drink draw and another for the last draw
+only give a draw-to-draw interval if the first sip time is unknown. A draw
+120 minutes after that first sample could be early relative to the meal.
 
 To derive actual minutes, obtain either documented elapsed times with their
 anchor or link the recorded meal-start and draw clocks for the same test.
@@ -125,7 +190,19 @@ extrapolating a missing endpoint.
 | C-peptide unit | The trial reports the 0–120-minute time-averaged C-peptide concentration (AUC divided by duration) in pmol/mL. The dictionary defines `RESULT` as text and the lab workbook has no unit column. | Confirm the raw `PEP` result unit by assay and era. With a documented molar unit, 1 pmol/mL equals 1 nmol/L and 1,000 pmol/L. The synthetic CSV contract uses nmol/L and the estimator uses pmol/L. |
 | Glucose unit | The manual uses mg/dL for the home-meter screening criterion. The label workbook identifies timed `GLU` samples by analyte and nominal slot. | Establish the laboratory `GLU` unit separately from meter values and diabetes management summaries. Map to mmol/L only after confirming the unit and a versioned conversion. |
 | Specimen and assay | The manual's collection section specifies plasma for both analytes, with EDTA for C-peptide. Appendix G's preparation text says serum, and the primary article describes serum C-peptide. | Reconcile matrix wording against lab method documentation linked to the delivered records. Establish platform, batch or era, calibration, limits and precision. |
-| Non-measurable C-peptide | Lachin et al. describe replacing non-measurable timed results with the assay LOQ before computing AUC in a pooled analysis including TN05 controls. The DSIC converts selected `RESULT` strings to numbers for its tabulation. | Obtain the permitted raw `RESULT`/`OUTCOME` value vocabulary, the applicable detection and quantification limits, and evidence of whether substitutions were already applied in the CSV. The trial's eligibility threshold is a separate quantity. |
+| Non-measurable C-peptide | The DSIC converts selected `RESULT` strings to numbers. Published analyses including TN05 controls used different rules for low values. | Obtain the permitted raw `RESULT`/`OUTCOME` value vocabulary, the applicable detection and quantification limits, and evidence of whether substitutions were already applied in the CSV. The trial's eligibility threshold is a separate quantity. |
+
+[Lachin et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3213096/) describe
+central C-peptide measurement in Seattle and replacement of non-measurable
+timed values with the limit of quantification (LOQ) before AUC calculation.
+[Greenbaum et al., Research Design and Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC3402330/)
+assigned half the lower limit of detection to values below that limit.
+[Wentworth et al., Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6518395/)
+also used half the detection limit for undetectable values. Their April 2014
+TrialNet extract included TN05. They report plasma C-peptide measurement
+with a TOSOH 2000 and sensitivity of 0.017 nmol/L for TrialNet. Do not assign
+that sensitivity as a row-specific detection limit or LOQ. None of these
+analyses establishes the encoding of v2 results.
 
 Keep observed numbers, below-limit results with their applicable bound, samples
 missed or unsuitable, blanks of unknown meaning and source-substituted values
@@ -136,11 +213,17 @@ unknown scales and ambiguous censoring from estimation and retain them in
 coverage. The published AUC and DSIC tabulation are separate from the row-level
 encoding and the modeled secretion endpoint.
 [TN05 trial article, Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC6410357/),
-[Lachin et al., Methods and Procedures](https://pmc.ncbi.nlm.nih.gov/articles/PMC3213096/),
 [Manual of Operations, §21 and Appendix G](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TN05_Manual_of_Operations.pdf),
 [DSIC, pp. 7 and 17–18](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20DSIC/DSIC_TrialNet-05%20Rituximab_final.pdf)
 
 ## Evidence needed before implementation
+
+The [synthetic importer](../observation-analysis.md#local-observation-contract)
+requires an empty numeric cell for `missing` or `below_loq`. Only C-peptide
+supports `below_loq`. Missing or censored C-peptide prevents estimation.
+Missing glucose can leave a calculated total but prevents a resolved paired
+direction. Preserve any richer source statuses separately and flag cases
+that the rehearsal cannot represent.
 
 1. An authoritative, versioned CSV schema or permitted metadata-only example
    with the physical file format and participant, visit, assignment,

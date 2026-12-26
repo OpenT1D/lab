@@ -6,6 +6,13 @@ paired estimator for synthetic rehearsal. First resolve the export crosswalk.
 The [18 October OT-053 NARROW decision](ot053-mmtt-feasibility.md) remains the
 historical feasibility record and sets the synthetic evidence boundary.
 
+**26 December 2026 review.** Retain screening and month 12 as candidate
+visits. [Published coverage](#what-the-published-analyses-establish) supports
+the first two hours at both visits in a small placebo cohort.
+The [form and timing review](tn05-v2-csv-field-mapping.md#resolving-the-two-collection-dates)
+still finds no documented route from the listed CSV columns to actual
+meal-relative minutes. Defer conversion and empirical estimation.
+
 ## Research question and estimand
 
 The intended analyst works on beta-cell preservation with a secretion modeller
@@ -16,8 +23,9 @@ whether the direction of change between the designated baseline and 12-month
 standardized mixed-meal tolerance tests (MMTTs) holds across prespecified
 assumptions. For TN05, propose adults assigned to placebo to keep one trial
 context. Eligibility, visit windows and arm linkage require review before
-freezing. Keep all screened people, intended visits and exclusion reasons in the
-coverage report, including missing or unusable pairs.
+freezing. Account for all screened people, intended visits and exclusion
+reasons in the restricted coverage report, including missing or unusable
+pairs. Record any gaps between the screening roster and the authorized data.
 
 For each visit and assumption set, estimate whole-body endogenous insulin
 secretion rate `q(t)` in pmol/min from C-peptide, assuming equimolar appearance.
@@ -82,6 +90,84 @@ the requestable CSV.
 [TN05 catalogue field metadata](https://repository.niddk.nih.gov/study/76),
 [Lachin et al., Methods and Procedures](https://pmc.ncbi.nlm.nih.gov/articles/PMC3213096/)
 
+### What the published analyses establish
+
+**Population.** Start from randomized assignment for the proposed question.
+[Pescovitz et al., Table 1 and Results](https://pmc.ncbi.nlm.nih.gov/articles/PMC6410357/)
+report 30 randomized placebo participants (median age 14, range 9–38).
+Across both arms, 87 were randomized, 81 entered the predefined
+intention-to-treat cohort and 78 contributed to the primary analysis.
+[Lachin et al., Methods and Procedures and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3213096/)
+describe 29 placebo participants in that cohort but use 30 placebo
+participants who completed the 12-month examination, including one whose
+infusions were halted. Keep assignment, treatment received, trial analysis
+membership and paired eligibility separate.
+
+**Coverage.** Lachin et al. report that **9 of 30** anti-CD20 controls
+were aged 18 or older (Table 1). All 30 contributed two-hour MMTT data at
+both baseline and month 12. Two hours describes the analysis window
+within the scheduled four-hour tests. Retain the four-hour specimen labels.
+The table cannot establish age on the screening draw date or complete,
+linked, timed glucose and C-peptide profiles in v2. Plan for a small cohort
+and assess feasibility before allocating participants to separate sets.
+
+**Measurement.** The [protocol, §8.1](https://repository.niddk.nih.gov/media/studies/tn05-anticd20/tn05_protocol.pdf)
+specifies trapezoidal C-peptide AUC divided by 120 and compares arms by
+ANCOVA on log(mean + 1), adjusting for gender, baseline age and the
+transformed baseline response. The [integrity report, pp. 5, 7 and 17–18](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20DSIC/DSIC_TrialNet-05%20Rituximab_final.pdf)
+says the original analysis datasets were unavailable to its authors.
+Table 1 lists `PEP120` beside mean AUC but marks the calculation as absent.
+The script retains only participant, test, visit and numeric result before reshaping.
+The [lab workbook](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TrialNet%20Lab%20Value%20Labels-TN01_TN02_TN05%2020120202.xlsx)
+defines that code as a single timed concentration. Neither that value nor
+the published AUC mean recovers the trajectory. Published analyses also
+[handled low values differently](tn05-v2-csv-field-mapping.md#units-assay-and-censoring).
+
+**Method.** In the [synthetic estimator](../observation-analysis.md),
+secretion equals the change in both compartments' combined C-peptide
+inventory plus irreversible elimination. Two profiles with equal AUC can
+have different endpoint inventories and hence different secretion totals.
+[Van Cauter et al.](https://pubmed.ncbi.nlm.nih.gov/1551497/) compared
+individual and standard C-peptide kinetics. Their work offers a reference
+for reviewing parameter selection. It does not establish that the fixed
+synthetic parameters preserve the direction of individual TN05 changes.
+Review paired sensitivity to clearance and initial conditions before
+interpreting a sign, even if concentration AUC can be reproduced.
+
+### Controlled access
+
+The [TN05 use limitation](https://repository.niddk.nih.gov/study/76)
+restricts research to type 1 diabetes and related complications. For data
+access the [NIDDK-CR FAQ](https://repository.niddk.nih.gov/faq) requires an
+institutional email and a permanent principal investigator (PI) with
+oversight responsibility and professor-equivalent or senior scientist
+credentials. An application requires a project description, analysis plan
+with security safeguards, public research use statement and project-specific
+IRB or ethics determination naming the PI. Both the PI and a separate
+authorized institutional official sign the agreement. External collaborators
+with access and their officials sign secondary agreements. Continued access
+requires annual progress review and agreement renewal.
+
+Adding an unapproved outside linkage requires a modification.
+The FAQ cautions that internal
+specimen linkage keys are normally withheld. It describes tailored links
+for approved specimen or cross-repository uses. This offers no assurance of
+access to RIT99M4 clocks. Verify that the authorized release and any approved
+linkage material support each proposed join.
+
+**Reporting feasibility.** The [March 2026 sample agreement, §§5 and 8](https://repository.niddk.nih.gov/public/NIDDKCR_+Data+and+Resources+Use+Agreement.pdf#page=7)
+restricts transfers and derivatives. Keep individual traces, exclusions
+and reconstructible reports within the approved team and environment.
+For disclosure, the sample requires aggregation to at least ten individuals
+per cell (and five providers or facilities where applicable) unless NIDDK
+explicitly approves an exception. A cell covering the nine adults in the
+published subgroup would fall below ten. Assess what can be reported before
+proceeding. Apply this threshold to disclosure only.
+The sample requires submission to NIDDK-CR for review at least 30 days
+before publication submission or public disclosure, attribution, a data
+availability statement and deposit of generated materials as directed.
+Any executed project agreement governs actual use.
+
 Dataset access, a project-specific ethics determination, an executed use
 agreement and an approved storage/execution location are unconfirmed. A future
 authorized custodian would need to verify the delivered release identity,
@@ -118,12 +204,17 @@ before numerical comparison.
 [OT-056 notebook and rehearsal](ot056-researcher-pilot.md#controlled-task-1-execution),
 [OT-053 method audit](ot053-mmtt-feasibility.md#method-and-reuse-audit)
 
-**Proceed with the crosswalk and defer conversion.** A first converter needs a
-versioned CSV schema supported by authoritative metadata or a permitted
+**Resolve timing first.** Look for a release-specific description of the
+RIT99M4 clock linkage or equivalent elapsed times. If TN05 provides only
+nominal slots, seek another source with documented clocks for this question.
+A nominal-time concentration analysis would require a separate question and
+protocol. It cannot answer the selected secretion question.
+
+A first converter needs a versioned CSV schema supported by authoritative
+metadata or a permitted
 metadata-only example. Confirm the table set, join and rejection rules,
 challenge and actual-time encoding, value/censor codes, unit mappings and
-permission to publish the fixture. If only nominal times are documented,
-record the timing gap and leave that export ineligible for this estimand.
+permission to publish the fixture.
 The first acceptance case should use invented TN05-shaped CSVs with one clean
 pair, known totals and an independent expected mapping. Include counterexamples
 for duplicate or conflicting results, ambiguous
