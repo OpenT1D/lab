@@ -1,17 +1,24 @@
 # OT-067/068 — Paired MMTT question, source and method decision
 
-**22 November 2026 · Conditional.** Select one within-person secretion question,
-TrialNet TN05 v2 CSV as the preferred source route, and the existing OpenT1D
-paired estimator for synthetic rehearsal. First resolve the export crosswalk.
+**Original decision, 22 November 2026.** The initial selection was one
+within-person secretion question, TrialNet TN05 v2 CSV as the preferred
+source and the existing OpenT1D paired estimator for synthetic rehearsal.
 The [18 October OT-053 NARROW decision](ot053-mmtt-feasibility.md) remains the
 historical feasibility record and sets the synthetic evidence boundary.
 
-**26 December 2026 review.** Retain screening and month 12 as candidate
+**TN05 review, 26 December 2026.** Retain screening and month 12 as candidate
 visits. [Published coverage](#what-the-published-analyses-establish) supports
 the first two hours at both visits in a small placebo cohort.
 The [form and timing review](tn05-v2-csv-field-mapping.md#resolving-the-two-collection-dates)
 still finds no documented route from the listed CSV columns to actual
 meal-relative minutes. Defer conversion and empirical estimation.
+
+**Source priority after comparison, 26 December 2026.** Investigate
+[TN02 v2 first](#which-source-to-check-next). It has a larger documented
+adult control subgroup than TN05 and named draw clocks. TN05 remains the
+reference for the original question. No source has established usable paired
+records or project authorization. Keep the existing estimator for synthetic
+work and [compare methods on known inputs](#how-to-compare-secretion-methods).
 
 ## Research question and estimand
 
@@ -179,6 +186,136 @@ that audit. This decision uses public documentation only.
 [NIDDK-CR requestor FAQ](https://repository.niddk.nih.gov/faq),
 [project data and provenance guide](data.md)
 
+## Which source to check next
+
+This targeted comparison holds the adult population, pretreatment test,
+month 12 and within-person 0–120 minute outcome fixed. Keep placebo groups
+separate. Counts refer to different age bands and analysis populations.
+None counts pairs passing the proposed timing, assay and context checks.
+
+| Candidate | Public evidence | Decision |
+| --- | --- | --- |
+| [TN02 v2](https://repository.niddk.nih.gov/study/75) | The historical integrity report places 15 of 42 double-placebo controls in the 20–46 age band. Both relevant specimen forms have start and draw clocks. | First choice for further metadata work. Resolve the visit codes, start event, specimen mapping and assignment history below. |
+| [TN05 v2](tn05-v2-csv-field-mapping.md) | Nine of 30 controls were ≥18 in the published cohort. Both visits have two-hour analysis coverage. The documented CSV fields supply dates and nominal slots. | Reconsider if a release-specific RIT99M4 linkage or equivalent elapsed times become available. |
+| [Imatinib trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC8494464/) | Adults aged 18–45 at screening, 22 assigned placebo and one placebo withdrawal before the 12-month assessment. [Protocol v8, Appendices 1–2](https://cdn.clinicaltrials.gov/large-docs/75/NCT01781975/Prot_SAP_000.pdf#page=79) schedules four-hour tests at visits −1 and 9 with separate glucose and C-peptide tubes. [Week 52 registry results](https://clinicaltrials.gov/study/NCT01781975?tab=results) report the two-hour mean in nmol/L. | Strong adult alternative. The article describes investigator-mediated sharing. The published denominator and schedule leave actual clocks, specimen keys, raw units, censoring and current access unverified. |
+| [TN08 v1](https://repository.niddk.nih.gov/study/78) and [TN09 v1](https://repository.niddk.nih.gov/study/79) | [TN08](https://pmc.ncbi.nlm.nih.gov/articles/PMC3580128/) included 48 alum-only controls and [TN09](https://pmc.ncbi.nlm.nih.gov/articles/PMC3462593/) included 35 placebo controls across ages. Both NIDDK releases allow controlled requests for T1D and related complications. | Lower priority. Research Labs lists `MaskID`, `Visit`, `SampleMaskID`, `Date_of_Draw`, `RESULT` and `ResultType`. We found no documented meal-relative clocks, explicit raw units or quantification limits in those listings. |
+
+The [six-trial metabolic analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC11294635/)
+used both glucose and C-peptide at 0, 30, 60, 90 and 120 minutes, including
+baseline and month 12 comparisons. This supports joint measurement in
+TrialNet. It cannot establish release of linked draws, coverage at 15 minutes
+or actual elapsed times. For imatinib, the registry lists 22 placebo
+participants for the primary outcome, while the article requires a measured
+one-year value and reports a withdrawal before that assessment. Reconcile
+these denominators before counting pairs. Figure 4b reports group means of
+two-hour secretion AUC, which cannot recover individual changes.
+
+Two other studies show why the schedule and clock must be checked together.
+
+- [CCFZ533X2207](https://clinicaltrials.gov/study/NCT04129528) includes week 52
+  but only [three adults among 15 placebo participants](https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-004553-25/results).
+  The [protocol, §8.2.1](https://cdn.clinicaltrials.gov/large-docs/28/NCT04129528/Prot_000.pdf#page=89)
+  anchors glucose and C-peptide sampling to the start of the drink. The
+  [analysis plan, §6.1.1](https://cdn.clinicaltrials.gov/large-docs/28/NCT04129528/SAP_001.pdf#page=11)
+  refers to completion, averages −10 and 0, uses actual intervals and
+  truncates longer profiles. The resulting AUC cannot resolve that discrepancy.
+- [NN9828-4150](https://clinicaltrials.gov/study/NCT02443155) enrolled adults
+  aged 18–45 with 77 starting placebo. Its [protocol, §8.3.1](https://cdn.clinicaltrials.gov/large-docs/55/NCT02443155/Prot_000.pdf#page=56)
+  explicitly requests actual meal start, stop, volume and draw times.
+  The [analysis plan, §2.3](https://cdn.clinicaltrials.gov/large-docs/55/NCT02443155/SAP_001.pdf#page=15)
+  uses week 54 and allows imputation for interrupted tests. Use this as a
+  reference for recording clocks. A week 54 comparison would require its
+  own question. Neither sponsor protocol proves release of the original
+  measurements or access for this project.
+
+### TN02 linkage and timing
+
+[NIDDK-CR](https://repository.niddk.nih.gov/study/75) lists TN02 version 2
+(DOI `10.58020/jg1j-3648`) for controlled request for type 1 diabetes and
+related complications. Apply the [access and reporting review](#controlled-access)
+to a specific project. Check the following before considering conversion.
+
+1. **Identify the cohort.** The [integrity report, pp. 7–10 and 16–21](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20DSIC/DSIC_TrialNet%20TN-02_v1.0.pdf#page=16)
+   describes `M03PATRND` as a randomization indicator. Its script joins
+   `M03RNDNM` to `RandomizationNumber` and identifies placebo on both
+   `MMF` and `DZB`. It excludes 12 of 126 for a randomization error
+   using `RNDERR`, absent from the reviewed v2 CSV column lists. Verify
+   how the release represents this error. Preserve assignment and treatment
+   received separately. Pages 20–21 group `M01AGE` into 8–19 and 20–46,
+   leaving the count aged 18–19 unknown. The report notes discrepancies
+   with published age counts. Recheck age on the baseline test date.
+   [Lachin's Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3213096/)
+   reports 50 adults among 126 and 122 participants with two-hour MMTT
+   data at month 12 across all arms.
+   Neither count is specific to double placebo.
+2. **Select the tests.** The [protocol, PDF pp. 26–28](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20Documentation/RTI_01TN02ProtocolVersion2.1%2011Feb08.pdf#page=26)
+   and [Gottlieb et al., Laboratory assessments](https://pmc.ncbi.nlm.nih.gov/articles/PMC2845036/)
+   support the first two hours of a four-hour screening test (week −1b)
+   and a two-hour month 12 test. Week 0 has a separate baseline C-peptide
+   draw. The trial's primary comparison was at two years.
+   [MMF99M4](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20Forms/MMF99M4.pdf)
+   offers code 1 for screening and 18 for month 12, while
+   [MMF99M2](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20Forms/MMF99M2.pdf)
+   offers 17 for month 12. Check form version, visit, date and MMF06
+   follow-up flags together. Adjudicate multiple candidates, including
+   confirmatory and masking repeats described in protocol §5.2.6. Never
+   select a visit by a bare numeric code or the more complete profile.
+3. **Establish elapsed minutes.** The [field labels](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20Documentation/Protocol_2.Data%20Dictionary.rtf)
+   and [SAS dictionary, pp. 41–44](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20Documentation/TN02_Data%20Dictionary.pdf#page=41)
+   distinguish `MM4START` and `MM2START` from draw clocks such as
+   `MM4TIME0` and `MM2TIME120`. Both forms ask for a 24-hour test start
+   and draw times to the minute at −10, 0, 15, 30, 60, 90 and 120.
+   Verify that start means first sip and that clocks survive masking with
+   known precision. A pre-drink zero draw need not coincide with that start.
+   Check dose, completion, deviations and actual endpoints at both visits.
+4. **Link results.** `MM4GLUC120` and `MM4CPEP120`, for example, indicate
+   collection. Concentrations require a separate laboratory link. The
+   [lab dictionary, p. 49](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20Documentation/TN02_Data%20Dictionary.pdf#page=49)
+   gives `Sample_MaskID` a character length of 8 versus 20 on transmittals.
+   Verify identifier scope and grain before matching. Never truncate to fit.
+   Corroborate `MaskID`, `VISITNO`, `SAMCOLDT`, specimen and analyte,
+   retaining QC samples, duplicates and unmatched results for review.
+   Reconcile `RESULT`, `RESULTVALUE`, `RESCOMM` and `REFRANGE` against
+   documented units, status codes and assay limits. Gottlieb et al. report
+   a Tosoh 600 II for C-peptide and an AUC mean in pmol/mL. The broader
+   [TrialNet analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC6518395/)
+   reports a different analyzer. Require assay attribution by visit.
+   The integrity report found duplicate lab records and did not reconstruct
+   C-peptide AUC. Its duplicate deletion rule needs independent justification.
+
+## How to compare secretion methods
+
+Retain OT-054 as the synthetic baseline. Compare the same whole-body
+amount, including basal secretion, at each visit before comparing the
+signed change. Keep glucose exposure visible even for methods using only
+C-peptide to estimate secretion.
+
+| Approach | Relevant evidence | Proposed use and limitation |
+| --- | --- | --- |
+| Regularized deconvolution | [Sparacino and Cobelli](https://pubmed.ncbi.nlm.nih.gov/8849464/) estimate the secretion input from unevenly sampled C-peptide, accounting for measurement and kinetic uncertainty. Their application used an intravenous glucose stimulus. | First independent numerical comparison. Adapt the input regularization to the same two-compartment kinetics and initial state as OT-054 to isolate the reconstruction assumption. Prespecify smoothing without looking at evaluation pairs. If fitting increments above constant basal rate, restore the basal amount over 120 minutes exactly once. |
+| Glucose-dependent secretion model | [Gitelman et al., Methods and Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10450822/) analyzed 266 placebo participants from ten recent-onset trials. Their model combines a glucose dose response, time-varying potentiation and a response to glucose rate of change with C-peptide deconvolution. | Second comparison with disease-specific precedent. Verify basal inclusion and fitting window before using the two-hour secretion AUC. Convert nmol/m² to pmol by multiplying by visit-specific body surface area in m² and 1,000 before differencing. Glucose sensitivity is a separate endpoint. Shared kinetic assumptions can produce correlated errors. |
+
+[Hovorka et al.](https://pubmed.ncbi.nlm.nih.gov/9628272/) compared estimates
+with known C-peptide infusions over 240 minutes in healthy participants and
+people with type 2 diabetes. That design motivates a known-input test.
+Its accuracy estimates cannot set a tolerance for paired 120-minute T1D
+measurements.
+
+**First method study.** Use independently generated synthetic pairs with
+known secretion totals, equal totals with different peak timing, small
+increases and decreases, and a no-change control. Follow the
+[connected synthetic study](connected-synthetic-study.md) for existing
+forward and inverse checks. Give both methods the same observed times
+through minute 120 and withhold later draws. Separate reconstruction
+error under matched kinetics from visit-specific clearance changes, assay
+drift, delayed draws and censoring. For fixed concentrations and rates,
+the [current mass balance](../observation-analysis.md) scales both totals
+linearly with a common positive volume factor. That change alone cannot
+reverse the sign of a valid difference. Report errors in both totals and
+their difference, wrong directions, unresolved cases and failures over
+all intended pairs. Freeze comparison rules and hold out entire pairs
+before evaluation. No new method has been implemented or qualified here.
+
 ## Reuse and next step
 
 Use the repository-provided CSV with a standard CSV reader once the export's
@@ -204,9 +341,11 @@ before numerical comparison.
 [OT-056 notebook and rehearsal](ot056-researcher-pilot.md#controlled-task-1-execution),
 [OT-053 method audit](ot053-mmtt-feasibility.md#method-and-reuse-audit)
 
-**Resolve timing first.** Look for a release-specific description of the
-RIT99M4 clock linkage or equivalent elapsed times. If TN05 provides only
-nominal slots, seek another source with documented clocks for this question.
+**Resolve timing first.** For TN02, the next deliverable is a verified
+mapping of a screening and month 12 transmittal to the meal start, draws
+and laboratory results. Stop if the start event or masked joins cannot be
+established. Check the imatinib study next under the same requirements.
+Keep TN05 conditional on evidence for RIT99M4 or equivalent elapsed times.
 A nominal-time concentration analysis would require a separate question and
 protocol. It cannot answer the selected secretion question.
 

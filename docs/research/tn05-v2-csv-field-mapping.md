@@ -9,6 +9,10 @@ Their presence and linkage in the TN05 v2 CSV release are unconfirmed.
 Participant-level joins, result units and censoring are also unconfirmed.
 The converter remains deferred.
 
+The [source comparison](ot067-068-mmtt-data-decision.md#which-source-to-check-next)
+prioritizes TN02 for further investigation. Its timed transmittal tables
+cannot supply missing clocks for TN05.
+
 ## Release evidence
 
 NIDDK-CR lists TN05 Version 2, DOI `10.58020/1bv7-0y43`, under controlled
@@ -149,6 +153,21 @@ chemistries. Require a consistent four-hour specimen label and analyte code
 and an independently resolved test instance. Keep the −10 sample as fasting
 context and observations after 120 outside the selected analysis window.
 [Lab label workbook](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/TrialNet%20Lab%20Value%20Labels-TN01_TN02_TN05%2020120202.xlsx)
+
+The [TN05 registry results](https://clinicaltrials.gov/study/NCT00279305?tab=results)
+and [registry record](https://clinicaltrials.gov/api/v2/studies/NCT00279305)
+describe the one-year primary outcome as a weighted mean of six C-peptide
+measurements at 0, 15, 30, 60, 90 and 120 minutes. This excludes the −10
+draw from that calculation. The description uses nmol/L and the outcome
+table uses the equivalent pmol/mL. Neither establishes the unit of a raw
+CSV token. The individual data sharing statement points back to NIDDK-CR.
+The registry provides no additional link to actual draw times.
+
+The [alternate dictionary](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/Protocol_5.Data%20Dictionary.rtf)
+also identifies the specimen form, sample ID and draw date without a
+meal-start or draw clock in the lab result block. The [2009 collection schedule](https://repository.niddk.nih.gov/public/study_document/TN05_V2/TN-05%20Documentation/RTI_8aAnti-CD20ProtocolSynopsisSpecimenCollectionSchedule.pdf#page=2)
+lists plasma for the four-hour MMTT. This supports the collection manual's
+matrix description but leaves the conflicting serum wording below unresolved.
 
 Appendix G of the manual calls the draw just before drinking the nominal
 zero sample, starts the study clock at the beginning of the drink and directs

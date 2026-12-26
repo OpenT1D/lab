@@ -27,8 +27,8 @@ workbench. [Native adapter scope](docs/research/ot062-adapter-audit.md)
 
 **A study using measured data.** In parallel, the research track asks how an
 individual's insulin secretion changes between two MMTTs a year apart. TrialNet
-TN05 is the candidate source. Its ability to support that question depends on
-linking the visits, actual sample times and assay measurements. A measured-data
+TN02 is the first source to investigate for linked draw times. TN05 remains
+conditional on finding those times in its release. A measured-data
 study also requires authorized access and a scientifically reviewed method.
 [Paired MMTT study decision](docs/research/ot067-068-mmtt-data-decision.md)
 
