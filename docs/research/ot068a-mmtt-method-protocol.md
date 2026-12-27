@@ -1,8 +1,9 @@
 # OT-068A — Comparing paired MMTT secretion estimates
 
 **Proposed protocol v1, 26 December 2026.** OpenT1D research design based on
-`d20fe68819b47e1a854483d3edbc6068740b304f`. Implementation, independent
-reproduction and scientific review are pending. No new estimates are reported.
+`d20fe68819b47e1a854483d3edbc6068740b304f`. At design time, implementation,
+independent reproduction and scientific review were pending. See the
+[implementation follow-up](#implementation-follow-up) for subsequent results.
 
 ## Question and decision
 
@@ -291,4 +292,4 @@ trial records, authorized access or valid human kinetics.
 
 [Decision 0117](../decisions/0117-mmtt-development-comparator.md) records
 the OT-068B development implementation, selected penalty and numerical
-checks. The prospective evaluation above remains pending.
+checks. The [OT-068C results](ot068c-mmtt-results.md) report the completed evaluation and decision.

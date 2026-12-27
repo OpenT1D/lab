@@ -316,7 +316,10 @@ linearly with a common positive volume factor. That change alone cannot
 reverse the sign of a valid difference. Report errors in both totals and
 their difference, wrong directions, unresolved cases and failures over
 all intended pairs. Freeze comparison rules and hold out entire pairs
-before evaluation. No new method has been implemented or qualified here.
+before evaluation. The subsequent [OT-068C comparison](ot068c-mmtt-results.md)
+found lower mean absolute error in paired change with regularization but
+more false directions on repeated inputs.
+Keep OT-054 for synthetic work and investigate sensitivity to peak timing.
 
 ## Reuse and next step
 
