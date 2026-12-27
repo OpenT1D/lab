@@ -18,9 +18,10 @@ other sources of error. It cannot certify the first two hours.
 The [first schedule study](ot068-mmtt-timing.md) selected readings every
 15 minutes from 0 to 120. The [prospective protocol](ot068-replication-protocol.md)
 fixed new pairs, error streams, controls and thresholds before this run.
-The two studies share kinetics and analysts. One normalized triangle
-also occurred in the earlier design search. This is a repeat under new
-inputs within one model family. No trial records were used.
+The two studies share kinetics and analysts. The normalized shape of
+curve K and individual components of E, F and J overlap the earlier
+design library. This is a repeat under new inputs within one model
+family. No trial records were used.
 
 We compared six, nine and seventeen readings on the same 4,864 pairs,
 including 16 matched cases of 256 pairs and six separate stress cases of
@@ -61,7 +62,8 @@ of each of the four equal-area shifts on each grid. Every grid recovered
 the amount direction in all 256 pairs of each of the six ±360 pmol cases.
 Joint availability of amount and the original proxy was at least 254/256
 (99.22%) in every matched case. Nine and seventeen therefore passed the
-original screen. Six failed on false amount directions.
+original thresholds with the stricter centroid validity check described
+below. Six failed on false amount directions.
 
 For **−72 and +72 pmol** with unchanged timing, correct amount counts
 were 80 and 89 with six readings, 107 and 106 with nine, and 134 and
@@ -74,9 +76,12 @@ unresolved. The extra readings still left many small changes undecided.
 The original proxy uses the centroid of the observed C-peptide excursion.
 The [correction](ot068-replication-protocol.md#timing-and-endpoint-check)
 uses mass balance and the central and peripheral amounts still present at
-minute 120 to estimate the centroid of excess secretion. Both use nominal
-kinetics, a measured baseline and a linear concentration interpolant.
-Neither uses a later measurement.
+minute 120 to estimate the centroid of excess secretion. Both use a
+measured baseline and a linear concentration interpolant. Only the
+correction depends numerically on the kinetic coefficients. This
+replication also requires a valid nominal fit and a centroid within
+0–120 minutes for either measure. The earlier proxy checked only
+that its denominator was positive. Neither uses a later measurement.
 
 Each row holds the input center and area fixed while a single peak
 becomes two. The first two counts are false timing directions. Joint
