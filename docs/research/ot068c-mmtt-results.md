@@ -139,6 +139,10 @@ reserve a fresh evaluation family for any new design. Continue the
 separately. This synthetic study cannot qualify a trial dataset or support
 individual clinical interpretation.
 
+The [subsequent sampling study](ot068-mmtt-timing.md) selected additional
+minutes 45, 75 and 105 for synthetic replication. It also exposed a timing
+error when one peak becomes two at unchanged total and center of area.
+
 ## What was compared
 
 The [prospective protocol](ot068a-mmtt-method-protocol.md) specifies six
