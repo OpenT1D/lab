@@ -75,6 +75,7 @@ subtrees:
       - file: docs/research/ot068a-mmtt-method-protocol
       - file: docs/research/ot068c-mmtt-results
       - file: docs/research/ot068-mmtt-timing
+      - file: docs/research/ot068-replication-protocol
       - file: docs/research/tn05-v2-csv-field-mapping
       - file: docs/research/ot054-verification
       - file: docs/research/ot057-uiux-verification
