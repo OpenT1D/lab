@@ -5,8 +5,10 @@ the [sampling study](ot068-mmtt-timing.md) at `6b59dc9`. Freeze this design
 before simulation. Reuse the unchanged OT-054 amount rule. Test whether a
 kinetic correction separates timing from shape and whether an extra reading
 can detect a violated end condition. No participant records or treatment
-inference enter this study. Independence means new curves and noise streams.
-The kinetic model, project and analysts are shared.
+inference enter this study. Independence here means new pairs and
+noise streams. Curve K reuses the normalized shape of a design template
+from the earlier search (center 78, half-width 21). The kinetic
+model, project and analysts are shared.
 
 ## Reference cases
 
@@ -108,21 +110,27 @@ absolute error and availability. Joint success requires correct signs
 for changed targets and unresolved intervals for unchanged ones.
 Assumption dependence cannot count as success.
 
-Use separate decisions for the original schedule test and the new measures.
+Availability requires a valid point and all draws for each indicated
+measure. For amount, all three variants must be available. The original
+schedule screen uses joint amount and proxy availability. It remains a
+prerequisite for either timing measure. Score the late check separately.
 
 - Replicate the previous screens on matched cells. Require at most 10%
   false amount directions in each null cell, at least 90% correct proxy
   timing on each of the four shifts, at least 90% correct amount on each
   ±360 cell and at least 99% joint availability in each cell.
-- For either timing measure to merit more testing, also require at most
+- For either timing measure to merit more testing on a grid passing
+  the original screen, also require at most
   10% false timing in every fixed-center cell, at least 90% correct
-  timing in every changed-center cell, at least 99% availability per
-  cell and at least 80% joint success in every matched cell except ±72.
+  timing in every changed-center cell, at least 99% joint amount and
+  timing availability per cell and at least 80% joint success in every
+  matched cell except ±72.
   The latter allows up to two 10% error fractions. Prefer fewer draws
   among passing designs. Compare both measures on the same pairs.
 - Consider minute 150 as a research diagnostic only if it detects at
-  least 90% of isolated early extra pulses with no more than 10% false
-  alarms in each matched cell and at least 99% availability throughout.
+  least 90% of isolated early extra pulses as positive, with no more
+  than 10% two-sided false alarms in each matched cell and at least
+  99% residual availability in each of the 22 cells.
   Report the other stresses separately. No flags are used to improve
   primary performance retrospectively.
 
