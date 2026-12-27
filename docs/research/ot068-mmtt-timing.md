@@ -4,7 +4,8 @@
 together** for independent synthetic replication. Added at both visits, they
 give nine readings every 15 minutes from 0 to 120. This was the shortest
 of eleven evaluated schedules to meet the preselected criteria in
-5,120 new synthetic pairs. It adds
+3,584 matched synthetic pairs. Another 1,536 pairs served as separate
+stress tests, for 5,120 pairs in total. The nine-reading schedule adds
 six draws across the pair. The 17-reading reference also passed.
 
 The largest fraction of false amount directions across four equal-area
@@ -93,14 +94,17 @@ or seventeen readings in these cells.
 
 Replacing one peak with two preserved both total secretion and its
 center of area at minute 47. The nine-reading proxy falsely indicated
-earlier timing in **214/256** pairs. Both outcomes remained unresolved
+a timing shift in **214/256** pairs. Both outcomes remained unresolved
 in only 40 pairs. With 17 readings the proxy still gave 230 false timing
 directions. This shape-only timing error was outside the selection criteria.
 
 An exploratory check after scoring helps explain the effect. Numerical
 integration of the noiseless C-peptide excursion gave centers of 66.28 and
 64.32 minutes through minute 120. Extending only this diagnostic integral
-to minute 1,200 brought both to 89.18 minutes. The finite window captures
+to minute 1,200 brought both to 89.18 minutes under fixed kinetics,
+known basal input and no further excess secretion after minute 120.
+This calculation supplies no evidence that one late sample would recover
+the missing tail. The finite window captures
 different fractions of the two curves' tails. The fitted data and the
 secretion target ended at minute 120 throughout. A C-peptide timing flag
 alone cannot identify a change in the underlying secretion timing.
@@ -128,7 +132,10 @@ Each stress used 128 new pairs per case. Results below use nine readings.
   58, 73, 92, 103 and 120 minutes. The repeat and later single peak
   produced 8 and 10 false amount directions. The timing margin expanded
   to 208.92 pmol on these unequal grids, retaining 119/128 true increases
-  and 114/128 true decreases of 360 pmol.
+  and 114/128 true decreases of 360 pmol. Compute the minimum and maximum
+  library error on each grid separately. Use the larger of the follow-up
+  maximum minus the first minimum and the first maximum minus the
+  follow-up minimum.
 
 Keep the stress results visible as failure diagnostics. Withhold an
 interpreted amount direction when assay comparability or stability of
@@ -136,6 +143,9 @@ clearance cannot be supported. More samples alone do not resolve either
 source of bias.
 
 ## Next research decision
+
+The [replication protocol](ot068-replication-protocol.md) and
+[results](ot068-replication-results.md) address the following proposal.
 
 Replicate the nine-reading schedule against six and seventeen on new
 profiles, with particular attention to early peaks, late tails, unequal
@@ -146,9 +156,11 @@ an independent clearance constraint or a later observation used only to
 characterize the tail reduces those errors. Keep the 0–120 minute secretion
 target fixed and justify any extra observation window separately.
 
-Keep the existing software defaults. For measured-data feasibility, check
-actual availability and comparability of all nine times at both visits
-through the [OT-067 source investigation](ot067-068-mmtt-data-decision.md#tn02-linkage-and-timing).
+Keep the existing software defaults. The reviewed
+[TN02](ot067-068-mmtt-data-decision.md#tn02-linkage-and-timing)
+and [TN05](ot067-068-mmtt-data-decision.md#source-and-minimum-crosswalk)
+schedules list the original six times within 0–120 minutes. Neither
+establishes paired readings at 45, 75 and 105 minutes.
 Do not impute missing draws or infer trial availability from this simulation.
 
 ## Design and interpretation
@@ -210,7 +222,7 @@ from 40, 45, 50, 70, 75, 80, 100, 105 and 110 minutes with at least
 ten minutes between draws. For each of 84 schedules, generate 81
 noiseless symmetric triangular increments with half-width 12, 18 or
 21 minutes and peaks every three minutes from 21 to 99. All have area
-1,440 pmol. Minimize the range of nominal total errors across curves at
+1,440 pmol above a basal rate of 60 pmol/min. Minimize the range of nominal total errors across curves at
 each draw count. This is the largest spurious paired change possible
 within that finite library. Keep the three winners, all subsets of the
 three missing quarter-hour readings, and a dense reference every 7.5 minutes.

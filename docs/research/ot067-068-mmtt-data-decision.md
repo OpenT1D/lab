@@ -319,7 +319,12 @@ all intended pairs. Freeze comparison rules and hold out entire pairs
 before evaluation. The subsequent [OT-068C comparison](ot068c-mmtt-results.md)
 found lower mean absolute error in paired change with regularization but
 more false directions on repeated inputs.
-Keep OT-054 for synthetic work and investigate sensitivity to peak timing.
+Keep OT-054 for synthetic work. The [schedule study](ot068-mmtt-timing.md)
+and [replication](ot068-replication-results.md) found that nine readings
+reduced false amount directions. Only the corrected timing measure with
+17 readings passed the stricter joint criteria. Neither dense grid has
+established coverage in the reviewed sources. The original question and
+requirements for measured data remain open.
 
 ## Reuse and next step
 
