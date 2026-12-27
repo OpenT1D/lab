@@ -286,3 +286,9 @@ Workbench integration and measured-data evaluation remain separate decisions.
 The [OT-067 timing investigation](ot067-068-mmtt-data-decision.md#tn02-linkage-and-timing)
 can proceed independently. Synthetic recovery supplies no evidence of usable
 trial records, authorized access or valid human kinetics.
+
+## Implementation follow-up
+
+[Decision 0117](../decisions/0117-mmtt-development-comparator.md) records
+the OT-068B development implementation, selected penalty and numerical
+checks. The prospective evaluation above remains pending.
