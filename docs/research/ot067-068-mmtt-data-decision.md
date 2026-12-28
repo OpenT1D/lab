@@ -301,7 +301,9 @@ people with type 2 diabetes. That design motivates a known-input test.
 Its accuracy estimates cannot set a tolerance for paired 120-minute T1D
 measurements.
 
-**First method study.** Use independently generated synthetic pairs with
+**First method study.** The [OT-068A protocol](ot068a-mmtt-method-protocol.md)
+specifies the proposed comparator, known inputs and decision rules.
+Use independently generated synthetic pairs with
 known secretion totals, equal totals with different peak timing, small
 increases and decreases, and a no-change control. Follow the
 [connected synthetic study](connected-synthetic-study.md) for existing
@@ -314,7 +316,15 @@ linearly with a common positive volume factor. That change alone cannot
 reverse the sign of a valid difference. Report errors in both totals and
 their difference, wrong directions, unresolved cases and failures over
 all intended pairs. Freeze comparison rules and hold out entire pairs
-before evaluation. No new method has been implemented or qualified here.
+before evaluation. The subsequent [OT-068C comparison](ot068c-mmtt-results.md)
+found lower mean absolute error in paired change with regularization but
+more false directions on repeated inputs.
+Keep OT-054 for synthetic work. The [schedule study](ot068-mmtt-timing.md)
+and [replication](ot068-replication-results.md) found that nine readings
+reduced false amount directions. Only the corrected timing measure with
+17 readings passed the stricter joint criteria. Neither dense grid has
+established coverage in the reviewed sources. The original question and
+requirements for measured data remain open.
 
 ## Reuse and next step
 

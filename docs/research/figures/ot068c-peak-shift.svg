@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="title description">
+<title id="title">Equal totals with a shifted secretion peak</title>
+<desc id="description">Both synthetic visits give 7,776 pmol. Moving the peak from minute 48 to 72 changes the C-peptide concentrations sampled at minutes 60 and 90. The first three readings coincide.</desc>
+<rect width="1000" height="380" rx="14" fill="#f7fafc"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#19334a">
+<text x="68" y="39" text-anchor="start" font-weight="bold" font-size="20">Input secretion (pmol/min)</text>
+<path d="M68 270.0 L464.0 270.0" stroke="#cbd7df" />
+<text x="56" y="275.0" text-anchor="end" >50</text>
+<path d="M68 224.0 L464.0 224.0" stroke="#cbd7df" />
+<text x="56" y="229.0" text-anchor="end" >70</text>
+<path d="M68 178.0 L464.0 178.0" stroke="#cbd7df" />
+<text x="56" y="183.0" text-anchor="end" >90</text>
+<path d="M68 132.0 L464.0 132.0" stroke="#cbd7df" />
+<text x="56" y="137.0" text-anchor="end" >110</text>
+<path d="M68 86.0 L464.0 86.0" stroke="#cbd7df" />
+<text x="56" y="91.0" text-anchor="end" >130</text>
+<text x="68.0" y="296" text-anchor="middle" >0</text>
+<text x="117.5" y="296" text-anchor="middle" >15</text>
+<text x="167.0" y="296" text-anchor="middle" >30</text>
+<text x="266.0" y="296" text-anchor="middle" >60</text>
+<text x="365.0" y="296" text-anchor="middle" >90</text>
+<text x="464.0" y="296" text-anchor="middle" >120</text>
+<text x="266.0" y="320" text-anchor="middle" >Minutes from meal</text>
+<polyline points="68.0,260.8 167.0,260.8 226.4,95.2 285.8,260.8 464.0,260.8" fill="none" stroke="#08668b" stroke-width="3" />
+<text x="226.39999999999998" y="83.20000000000002" text-anchor="middle" font-weight="bold">48 min</text>
+<polyline points="68.0,260.8 246.2,260.8 305.6,95.2 365.0,260.8 464.0,260.8" fill="none" stroke="#af4515" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="305.6" y="83.20000000000002" text-anchor="middle" font-weight="bold">72 min</text>
+<text x="563" y="39" text-anchor="start" font-weight="bold" font-size="20">Sampled C-peptide (pmol/L)</text>
+<path d="M563 270.0 L959.0 270.0" stroke="#cbd7df" />
+<text x="551" y="275.0" text-anchor="end" >220</text>
+<path d="M563 222.0 L959.0 222.0" stroke="#cbd7df" />
+<text x="551" y="227.0" text-anchor="end" >250</text>
+<path d="M563 174.0 L959.0 174.0" stroke="#cbd7df" />
+<text x="551" y="179.0" text-anchor="end" >280</text>
+<path d="M563 126.0 L959.0 126.0" stroke="#cbd7df" />
+<text x="551" y="131.0" text-anchor="end" >310</text>
+<path d="M563 78.0 L959.0 78.0" stroke="#cbd7df" />
+<text x="551" y="83.0" text-anchor="end" >340</text>
+<text x="563.0" y="296" text-anchor="middle" >0</text>
+<text x="612.5" y="296" text-anchor="middle" >15</text>
+<text x="662.0" y="296" text-anchor="middle" >30</text>
+<text x="761.0" y="296" text-anchor="middle" >60</text>
+<text x="860.0" y="296" text-anchor="middle" >90</text>
+<text x="959.0" y="296" text-anchor="middle" >120</text>
+<text x="761.0" y="320" text-anchor="middle" >Minutes from meal</text>
+<polyline points="563.0,259.61 612.5,259.61 662.0,259.61 761.0,82.1 860.0,211.82 959.0,233.12" fill="none" stroke="#08668b" stroke-width="3" />
+<circle cx="563.0" cy="259.61" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<circle cx="612.5" cy="259.61" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<circle cx="662.0" cy="259.61" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<circle cx="761.0" cy="82.1" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<circle cx="860.0" cy="211.82" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<circle cx="959.0" cy="233.12" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<polyline points="563.0,259.61 612.5,259.61 662.0,259.61 761.0,238.35 860.0,123.64 959.0,218.36" fill="none" stroke="#af4515" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M563.0 254.61 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<path d="M612.5 254.61 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<path d="M662.0 254.61 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<path d="M761.0 233.35 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<path d="M860.0 118.64 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<path d="M959.0 213.36 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<polyline points="351,353 401,353" fill="none" stroke="#08668b" stroke-width="3" />
+<circle cx="376" cy="353" r="7" stroke="#08668b" stroke-width="2.5" fill="#f7fafc"/>
+<text x="414" y="359" text-anchor="start" font-weight="bold">Before</text>
+<polyline points="535,353 585,353" fill="none" stroke="#af4515" stroke-width="3" stroke-dasharray="8 5"/>
+<path d="M560 348 l5 5 -5 5 -5 -5 Z" fill="#af4515" stroke="white"/>
+<text x="598" y="359" text-anchor="start" font-weight="bold">After</text>
+</g></svg>

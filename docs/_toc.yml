@@ -72,6 +72,11 @@ subtrees:
       - file: docs/research/m4-independent-source-preflight
       - file: docs/research/ot053-mmtt-feasibility
       - file: docs/research/ot067-068-mmtt-data-decision
+      - file: docs/research/ot068a-mmtt-method-protocol
+      - file: docs/research/ot068c-mmtt-results
+      - file: docs/research/ot068-mmtt-timing
+      - file: docs/research/ot068-replication-protocol
+      - file: docs/research/ot068-replication-results
       - file: docs/research/tn05-v2-csv-field-mapping
       - file: docs/research/ot054-verification
       - file: docs/research/ot057-uiux-verification
@@ -391,6 +396,7 @@ subtrees:
       - file: docs/decisions/0114-concept-v1-desktop-workspace
       - file: docs/decisions/0115-shared-build-source-inventory
       - file: docs/decisions/0116-mmtt-input-limit-reader-transition
+      - file: docs/decisions/0117-mmtt-development-comparator
       - file: docs/decisions/0059-maintained-runtimes-and-local-gui
       - file: docs/templates/model-card
       - file: docs/templates/experiment-protocol
