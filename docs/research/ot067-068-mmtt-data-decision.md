@@ -20,6 +20,11 @@ reference for the original question. No source has established usable paired
 records or project authorization. Keep the existing estimator for synthetic
 work and [compare methods on known inputs](#how-to-compare-secretion-methods).
 
+**TN02 review, 28 December 2026.** The [v2 field audit](tn02-v2-csv-field-mapping.md)
+confirms separate start and draw fields and supports a two-hour month 12
+test. Public evidence leaves the meal anchor, result-to-draw mapping
+and usable adult pair count unresolved. Keep conversion on hold.
+
 ## Research question and estimand
 
 The intended analyst works on beta-cell preservation with a secretion modeller
@@ -233,7 +238,9 @@ Two other studies show why the schedule and clock must be checked together.
 [NIDDK-CR](https://repository.niddk.nih.gov/study/75) lists TN02 version 2
 (DOI `10.58020/jg1j-3648`) for controlled request for type 1 diabetes and
 related complications. Apply the [access and reporting review](#controlled-access)
-to a specific project. Check the following before considering conversion.
+to a specific project. The [CSV and form comparison](tn02-v2-csv-field-mapping.md#which-tests-belong-together)
+updates the following checks and explains why shared identifiers alone
+cannot assign a result to its draw.
 
 1. **Identify the cohort.** The [integrity report, pp. 7–10 and 16–21](https://repository.niddk.nih.gov/public/study_document/TN02-V2/TN-02%20DSIC/DSIC_TrialNet%20TN-02_v1.0.pdf#page=16)
    describes `M03PATRND` as a randomization indicator. Its script joins
@@ -351,9 +358,10 @@ before numerical comparison.
 [OT-056 notebook and rehearsal](ot056-researcher-pilot.md#controlled-task-1-execution),
 [OT-053 method audit](ot053-mmtt-feasibility.md#method-and-reuse-audit)
 
-**Resolve timing first.** For TN02, the next deliverable is a verified
-mapping of a screening and month 12 transmittal to the meal start, draws
-and laboratory results. Stop if the start event or masked joins cannot be
+**Resolve timing first.** For TN02, prioritize a [release-specific
+specification or worked example](tn02-v2-csv-field-mapping.md#decision-and-next-evidence)
+linking each designated test to meal start, draw, analyte, result and
+quality-control status. Stop if the start event or masked joins cannot be
 established. Check the imatinib study next under the same requirements.
 Keep TN05 conditional on evidence for RIT99M4 or equivalent elapsed times.
 A nominal-time concentration analysis would require a separate question and
@@ -364,8 +372,8 @@ metadata or a permitted
 metadata-only example. Confirm the table set, join and rejection rules,
 challenge and actual-time encoding, value/censor codes, unit mappings and
 permission to publish the fixture.
-The first acceptance case should use invented TN05-shaped CSVs with one clean
-pair, known totals and an independent expected mapping. Include counterexamples
+For a TN05 converter, use invented TN05-shaped CSVs with one clean pair,
+known totals and an independent expected mapping. Include counterexamples
 for duplicate or conflicting results, ambiguous
 challenge/visit matches, missing visits or endpoints, censored values and wrong
 or undeclared scales. Preserve source rows and dispositions. Require explicit
