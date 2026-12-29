@@ -25,12 +25,27 @@ controller and research question using the same integration, with the same
 study and results available through Python, the command line and the graphical
 workbench. [Native adapter scope](docs/research/ot062-adapter-audit.md)
 
-**A study using measured data.** In parallel, the research track asks how an
-individual's insulin secretion changes between two MMTTs a year apart. TrialNet
-TN02 is the first source to investigate for linked draw times. TN05 remains
-conditional on finding those times in its release. A measured-data
-study also requires authorized access and a scientifically reviewed method.
-[Paired MMTT study decision](docs/research/ot067-068-mmtt-data-decision.md)
+**Paired MMTT data (OT-067).** How does an individual's total insulin
+secretion over the first two hours change between screening and month 12?
+The [TN02 public metadata review](docs/research/tn02-v2-csv-field-mapping.md)
+confirmed separate start and draw time fields for both tests. Next, verify
+what marks meal start and how each glucose and C-peptide result links to
+its actual draw. [TN05](docs/research/tn05-v2-csv-field-mapping.md) remains
+conditional on finding elapsed times. Defer conversion until the mapping
+is documented. The [paired study](docs/research/ot067-068-mmtt-data-decision.md)
+also requires authorized access, verified coverage at both visits and
+independent scientific review.
+
+**Secretion methods and timing (OT-068).** The [comparison on 37,500
+synthetic pairs](docs/research/ot068c-mmtt-results.md) retained OT-054 as
+the baseline. Regularization reduced mean absolute error in the estimated
+change but reported more false changes when the input repeated.
+In the [synthetic replication](docs/research/ot068-replication-results.md),
+nine readings passed the original sampling criteria. Only 17 readings with
+corrected timing also distinguished timing shifts from changes in peak
+shape within the specified error limits. Next, independently reproduce
+that result against nine readings on new profiles. Neither dense schedule
+has confirmed coverage at both visits in TN02 or TN05.
 
 ## Common laboratory delivery plan
 
